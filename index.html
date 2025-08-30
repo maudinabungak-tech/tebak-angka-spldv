@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Tebak Angka SPLDV</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    padding: 20px;
+  }
+  h1, h2 {
+    text-align: center;
+  }
+  .level {
+    background-color: #fff;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  input[type="number"] {
+    width: 80px;
+    padding: 5px;
+    margin-right: 10px;
+  }
+  button {
+    padding: 5px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #45a049;
+  }
+  .feedback {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>Game Tebak Angka SPLDV</h1>
+<h2>Isi jawaban x dan y pada setiap level!</h2>
+
+<div id="game"></div>
+<div id="score"></div>
+
+<script>
+const levels = [
+  { question: "Level 1: Rina membeli 3 pensil dan 2 buku tulis seharga Rp14.000. Harga 1 buku tulis sama dengan harga 1 pensil ditambah Rp2.000. Tebak harga 1 pensil (x) dan 1 buku tulis (y)?", answer: {x: 2000, y: 4000} },
+  { question: "Level 2: 2 botol jus dan 3 botol soda harganya Rp28.000. 4 botol jus dan 1 botol soda harganya Rp30.000. Tebak harga 1 botol jus (x) dan 1 botol soda (y)?", answer: {x: 7000, y: 4000} },
+  { question: "Level 3: 1 nasi goreng dan 2 es teh manis harganya Rp16.000. 2 nasi goreng dan 1 es teh manis harganya Rp18.000. Tebak harga nasi goreng (x) dan es teh manis (y)?", answer: {x: 10000, y: 3000} },
+  { question: "Level 4: 3 kue cokelat dan 4 kue keju harganya Rp64.000. 5 kue cokelat dan 2 kue keju harganya Rp70.000. Tebak harga 1 kue cokelat (x) dan 1 kue keju (y)?", answer: {x: 10000, y: 11000} },
+  { question: "Level 5: 3 tiket reguler dan 2 tiket VIP harganya Rp150.000. 2 tiket reguler dan 3 tiket VIP harganya Rp180.000. Tebak harga 1 tiket reguler (x) dan 1 tiket VIP (y)?", answer: {x: 30000, y: 40000} }
+];
+
+let currentLevel = 0;
+let score = 0;
+
+function showLevel() {
+  const gameDiv = document.getElementById('game');
+  if (currentLevel >= levels.length) {
+    gameDiv.innerHTML = "<h2>Selamat! Kamu selesai semua level.</h2>";
+    document.getElementById('score').innerHTML = "<h2>Skor Akhir: " + score + " / " + levels.length + "</h2>";
+    return;
+  }
+
+  const level = levels[currentLevel];
+  gameDiv.innerHTML = `
+    <div class="level">
+      <p>${level.question}</p>
+      <input type="number" id="xInput" placeholder="x">
+      <input type="number" id="yInput" placeholder="y">
+      <button onclick="checkAnswer()">Submit</button>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  `;
+}
+
+function checkAnswer() {
+  const xVal = parseInt(document.getElementById('xInput').value);
+  const yVal = parseInt(document.getElementById('yInput').value);
+  const feedback = document.getElementById('feedback');
+  const level = levels[currentLevel];
+
+  if (xVal === level.answer.x && yVal === level.answer.y) {
+    feedback.innerHTML = "✅ Jawaban benar!";
+    score++;
+    currentLevel++;
+    setTimeout(showLevel, 1000);
+  } else {
+    feedback.innerHTML = "❌ Jawaban salah, coba lagi!";
+  }
+
+  document.getElementById('score').innerHTML = "<h3>Skor: " + score + " / " + levels.length + "</h3>";
+}
+
+showLevel();
+</script>
+
+</body>
+</html>
